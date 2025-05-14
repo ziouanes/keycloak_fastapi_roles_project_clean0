@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi
+  template:
+    metadata:
+      labels:
+        app: fastapi
+    spec:
+      containers:
+        - name: fastapi
+          image: fastapi-app
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: KEYCLOAK_URL
+              value: "http://keycloak-service:8080"
+            - name: CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: client-secret
+          volumeMounts:
+            - name: fastapi-data
+              mountPath: /app/files
+      volumes:
+        - name: fastapi-data
+          emptyDir: {}

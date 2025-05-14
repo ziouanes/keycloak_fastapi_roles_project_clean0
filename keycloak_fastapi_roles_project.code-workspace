@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "keycloak_fastapi_roles_project",
+			"path": "."
+		},
+		{
+			"name": "kubernetes",
+			"path": "../keycloak_authentication_setup/keycloak-fastapi-k8s/kubernetes"
+		}
+	],
+	"settings": {}
+}

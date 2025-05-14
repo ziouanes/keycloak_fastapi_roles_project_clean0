@@ -1,0 +1,12 @@
+
+# .gitignore
+__pycache__/
+*.pyc
+.env
+*.env
+*.log
+.vscode/
+*.sqlite3
+*.db
+minikube-linux-amd64
+
